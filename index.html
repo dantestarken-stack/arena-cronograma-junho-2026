@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arena Gourmet — Cronograma Stories Recorrentes</title>
+<meta name="description" content="Cronograma semanal de stories recorrentes Arena Gourmet — Aprovação cliente">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carvao:     #1A1A1A;
+    --carvao-md:  #222222;
+    --carvao-lt:  #333333;
+    --dourado:    #D4B483;
+    --dourado-dk: #C9A96E;
+    --bege:       #EDD9A3;
+    --branco:     #FFFFFF;
+    --cinza:      #888888;
+    --cinza-md:   #BBBBBB;
+    --brasa:      #C0392B;
+    --verde-ok:   #2ECC71;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { scroll-behavior:smooth; }
+  body {
+    background:var(--carvao); color:var(--branco);
+    font-family:'Montserrat',sans-serif; font-size:15px; line-height:1.65;
+    min-height:100vh;
+  }
+  a { color:var(--dourado); text-decoration:none; }
+  a:hover { color:var(--bege); }
+
+  /* ── HEADER ── */
+  header {
+    background:var(--carvao-md); border-bottom:2px solid var(--dourado);
+    padding:20px 28px; display:flex; align-items:center; gap:18px;
+    position:sticky; top:0; z-index:100;
+    box-shadow:0 4px 24px rgba(0,0,0,.6);
+  }
+  .logo-badge {
+    width:64px; height:64px; border-radius:50%; flex-shrink:0;
+    background:var(--carvao); border:2px solid var(--dourado);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue'; font-size:26px; color:var(--dourado);
+    letter-spacing:1px;
+  }
+  .header-info h1 {
+    font-family:'Bebas Neue'; font-size:30px; color:var(--dourado);
+    letter-spacing:3px; line-height:1.1;
+  }
+  .header-info span {
+    font-size:11px; color:var(--cinza); letter-spacing:2px;
+    text-transform:uppercase; font-weight:600;
+  }
+  .live-badge {
+    margin-left:auto; background:var(--brasa); color:#fff;
+    font-size:11px; font-weight:700; padding:6px 14px; border-radius:20px;
+    letter-spacing:1.5px; text-transform:uppercase;
+    display:flex; align-items:center; gap:7px;
+  }
+  .live-badge::before {
+    content:''; width:7px; height:7px; background:#fff; border-radius:50%;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── HERO ── */
+  .hero {
+    text-align:center; padding:60px 28px 40px;
+    background:linear-gradient(180deg, var(--carvao-md) 0%, var(--carvao) 100%);
+    border-bottom:1px solid var(--carvao-lt);
+  }
+  .hero h2 {
+    font-family:'Bebas Neue'; font-size:clamp(38px, 6vw, 64px);
+    color:var(--bege); letter-spacing:4px; line-height:1.05;
+    margin-bottom:14px;
+  }
+  .hero .accent { color:var(--brasa); font-family:'Pacifico'; font-size:.6em; letter-spacing:0; display:block; margin-top:6px; }
+  .hero p {
+    font-size:15px; color:var(--cinza-md); max-width:680px; margin:0 auto;
+    line-height:1.7;
+  }
+  .hero .stats {
+    margin-top:32px; display:flex; gap:36px; justify-content:center; flex-wrap:wrap;
+  }
+  .hero .stat {
+    text-align:center;
+  }
+  .hero .stat-value {
+    font-family:'Bebas Neue'; font-size:46px; color:var(--dourado);
+    letter-spacing:2px; line-height:1;
+  }
+  .hero .stat-label {
+    font-size:11px; color:var(--cinza); letter-spacing:2px;
+    text-transform:uppercase; margin-top:4px;
+  }
+
+  /* ── NAV ── */
+  .day-nav {
+    background:var(--carvao-md); border-bottom:1px solid var(--carvao-lt);
+    padding:14px 28px; display:flex; gap:8px; overflow-x:auto;
+    position:sticky; top:104px; z-index:90;
+  }
+  .day-nav::-webkit-scrollbar { height:4px; }
+  .day-nav::-webkit-scrollbar-thumb { background:var(--dourado-dk); border-radius:4px; }
+  .day-nav button {
+    background:var(--carvao); border:1px solid var(--carvao-lt);
+    color:var(--cinza-md); font-family:'Bebas Neue';
+    font-size:15px; letter-spacing:2px; padding:8px 16px; border-radius:6px;
+    cursor:pointer; transition:.2s; white-space:nowrap;
+  }
+  .day-nav button:hover {
+    border-color:var(--dourado); color:var(--dourado);
+  }
+  .day-nav button.active {
+    background:var(--dourado); color:var(--carvao); border-color:var(--dourado);
+  }
+  .day-nav .spacer { flex:1; }
+  .day-nav .jump-mosaic {
+    background:var(--brasa); color:#fff; border-color:var(--brasa);
+  }
+
+  /* ── DAYS ── */
+  main { max-width:1280px; margin:0 auto; padding:40px 28px 80px; }
+  .day-section {
+    margin-bottom:60px;
+    background:var(--carvao-md);
+    border-radius:16px; padding:32px;
+    border:1px solid var(--carvao-lt);
+  }
+  .day-header {
+    display:flex; align-items:center; gap:14px; margin-bottom:24px;
+    padding-bottom:18px; border-bottom:1px solid var(--carvao-lt);
+  }
+  .day-emoji { font-size:28px; }
+  .day-title {
+    font-family:'Bebas Neue'; font-size:36px; color:var(--dourado);
+    letter-spacing:4px; line-height:1;
+  }
+  .day-count {
+    font-size:11px; color:var(--cinza); letter-spacing:2px;
+    text-transform:uppercase; margin-left:auto;
+    background:var(--carvao); padding:6px 12px; border-radius:6px;
+  }
+
+  /* ── STORY GRID ── */
+  .stories-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:20px;
+  }
+  .story-card {
+    background:var(--carvao); border-radius:12px; overflow:hidden;
+    border:1px solid var(--carvao-lt); transition:.25s;
+    display:flex; flex-direction:column;
+  }
+  .story-card:hover {
+    transform:translateY(-3px);
+    border-color:var(--dourado);
+    box-shadow:0 8px 32px rgba(212,180,131,.18);
+  }
+  .story-video {
+    position:relative; aspect-ratio:9/16; background:#000;
+    overflow:hidden;
+  }
+  .story-video video {
+    width:100%; height:100%; object-fit:cover; display:block;
+    cursor:pointer;
+  }
+  .story-video::after {
+    content:''; position:absolute; top:0; left:0; right:0; height:36%;
+    background:linear-gradient(180deg, rgba(0,0,0,.45), transparent);
+    pointer-events:none;
+  }
+  .story-tag {
+    position:absolute; top:10px; left:10px; z-index:2;
+    background:var(--dourado); color:var(--carvao);
+    font-family:'Bebas Neue'; font-size:13px; letter-spacing:2px;
+    padding:4px 10px; border-radius:5px;
+  }
+  .story-tag.prova-social { background:var(--brasa); color:#fff; }
+  .story-duration {
+    position:absolute; top:10px; right:10px; z-index:2;
+    background:rgba(0,0,0,.7); color:var(--branco);
+    font-size:11px; font-weight:700; padding:4px 8px; border-radius:5px;
+    letter-spacing:1px;
+  }
+  .story-meta {
+    padding:18px;
+  }
+  .story-title {
+    font-family:'Bebas Neue'; font-size:22px; color:var(--bege);
+    letter-spacing:2px; margin-bottom:8px; line-height:1.1;
+  }
+  .story-why {
+    font-size:13px; color:var(--cinza-md); line-height:1.55;
+  }
+  .story-why strong { color:var(--dourado); }
+
+  /* ── MOSAIC ── */
+  .mosaic-section {
+    margin-top:80px; padding:60px 28px;
+    background:linear-gradient(180deg, var(--carvao) 0%, #0e0e0e 100%);
+    border-top:2px solid var(--dourado);
+    border-bottom:2px solid var(--dourado);
+    text-align:center;
+  }
+  .mosaic-title {
+    font-family:'Bebas Neue'; font-size:clamp(36px, 5vw, 56px);
+    color:var(--dourado); letter-spacing:4px; margin-bottom:8px;
+  }
+  .mosaic-subtitle {
+    color:var(--cinza-md); font-size:14px; margin-bottom:8px; max-width:600px; margin-left:auto; margin-right:auto;
+  }
+  .mosaic-note {
+    color:var(--cinza); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:36px;
+  }
+  .mosaic-grid {
+    max-width:1280px; margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:6px;
+  }
+  @media (max-width:768px) {
+    .mosaic-grid { grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (max-width:480px) {
+    .mosaic-grid { grid-template-columns:repeat(2, 1fr); }
+  }
+  .mosaic-cell {
+    position:relative; aspect-ratio:9/16; background:#000;
+    border-radius:6px; overflow:hidden;
+  }
+  .mosaic-cell video {
+    width:100%; height:100%; object-fit:cover;
+  }
+  .mosaic-cell .mosaic-label {
+    position:absolute; bottom:6px; left:6px; right:6px;
+    font-size:9px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.9);
+    font-weight:600; letter-spacing:1px; text-transform:uppercase;
+    line-height:1.2; text-align:left;
+  }
+
+  /* ── APPROVAL ── */
+  .approval {
+    max-width:680px; margin:60px auto 40px; padding:40px 28px; text-align:center;
+  }
+  .approval h3 {
+    font-family:'Bebas Neue'; font-size:32px; color:var(--bege);
+    letter-spacing:3px; margin-bottom:10px;
+  }
+  .approval p {
+    color:var(--cinza-md); margin-bottom:30px;
+  }
+  .approval-btns {
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn {
+    padding:16px 32px; border-radius:10px; font-family:'Bebas Neue';
+    font-size:17px; letter-spacing:3px; cursor:pointer;
+    border:none; transition:.2s; text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-approve {
+    background:var(--verde-ok); color:#0a2e16;
+  }
+  .btn-approve:hover { background:#27ae60; transform:translateY(-2px); }
+  .btn-adjust {
+    background:var(--brasa); color:#fff;
+  }
+  .btn-adjust:hover { background:#a93226; transform:translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center; padding:40px 28px;
+    border-top:1px solid var(--carvao-lt);
+    color:var(--cinza); font-size:12px; letter-spacing:1px;
+  }
+  footer strong { color:var(--dourado); }
+  footer .brand {
+    font-family:'Pacifico'; font-size:18px; color:var(--brasa);
+    display:block; margin-bottom:6px;
+  }
+
+  /* Tooltips e hint */
+  .hint {
+    position:fixed; bottom:24px; right:24px;
+    background:var(--carvao-md); border:1px solid var(--dourado);
+    color:var(--bege); padding:12px 18px; border-radius:10px;
+    font-size:12px; letter-spacing:1px;
+    box-shadow:0 8px 32px rgba(0,0,0,.6);
+    display:flex; align-items:center; gap:8px;
+    animation:slideUp .4s;
+  }
+  @keyframes slideUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
+
+  @media (max-width:600px) {
+    header { padding:16px 18px; gap:12px; }
+    .logo-badge { width:48px; height:48px; font-size:20px; }
+    .header-info h1 { font-size:22px; letter-spacing:2px; }
+    .hero { padding:40px 18px 30px; }
+    main { padding:24px 14px 60px; }
+    .day-section { padding:20px; margin-bottom:30px; }
+    .day-title { font-size:28px; }
+    .stories-grid { grid-template-columns:1fr; gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="logo-badge">A</div>
+  <div class="header-info">
+    <h1>ARENA GOURMET</h1>
+    <span>Cronograma Stories Recorrentes · Junho 2026</span>
+  </div>
+  <div class="live-badge">Aguardando Aprovação</div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <h2>STORIES DA SEMANA<span class="accent">prontos pra brilhar</span></h2>
+  <p>Olha o que produzimos pra você essa semana. <strong style="color:var(--bege)">15 stories</strong> distribuídos em <strong style="color:var(--bege)">6 dias</strong>, todos no padrão Arena: <em>brasa, gourmet, prova social, experiência familiar.</em></p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">15</div>
+      <div class="stat-label">Stories</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Dias</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">4</div>
+      <div class="stat-label">Provas Sociais</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">7</div>
+      <div class="stat-label">Gourmets</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAY NAV ============ -->
+<nav class="day-nav">
+  <button data-target="segunda" class="active">SEGUNDA</button>
+  <button data-target="terca">TERÇA</button>
+  <button data-target="quarta">QUARTA</button>
+  <button data-target="quinta">QUINTA</button>
+  <button data-target="sexta">SEXTA</button>
+  <button data-target="sabado">SÁBADO</button>
+  <div class="spacer"></div>
+  <button class="jump-mosaic" data-target="mosaic">🎬 VER TUDO</button>
+</nav>
+
+<!-- ============ DAYS ============ -->
+<main>
+
+  <!-- SEGUNDA -->
+  <section class="day-section" id="segunda">
+    <div class="day-header">
+      <span class="day-emoji">🔥</span>
+      <h2 class="day-title">SEGUNDA</h2>
+      <span class="day-count">3 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · GOURMET</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/segunda/seg-story1-brasa.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/segunda/seg-story1-brasa.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Brasa — Abertura da Semana</h3>
+          <p class="story-why"><strong>Por quê?</strong> Segunda começa com o diferencial Arena na cara: brasa real, fogo, atitude. Define o tom da semana.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S2 · PROCESSO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/segunda/seg-story2-montado-na-hora.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/segunda/seg-story2-montado-na-hora.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Montado na Hora</h3>
+          <p class="story-why"><strong>Por quê?</strong> Mostra o artesanal: hambúrguer montado na hora, ingredientes frescos. Justifica o preço premium.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag prova-social">S3 · PROVA SOCIAL</span>
+          <span class="story-duration">0:09</span>
+          <video src="assets/stories/segunda/seg-story3-prova-social-brasa-cleiton.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/segunda/seg-story3-prova-social-brasa-cleiton.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Cleiton (Google) — Brasa</h3>
+          <p class="story-why"><strong>Por quê?</strong> Depoimento real do Google validando o diferencial brasa. Reforça segunda + cria confiança.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TERÇA -->
+  <section class="day-section" id="terca">
+    <div class="day-header">
+      <span class="day-emoji">🟡</span>
+      <h2 class="day-title">TERÇA</h2>
+      <span class="day-count">3 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · GOURMET HERO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/terca/ter-story1-djem.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/terca/ter-story1-djem.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Djem — Campeão de Vendas</h3>
+          <p class="story-why"><strong>Por quê?</strong> Djem é o mais pedido (costela + pão australiano). Dá protagonismo ao gourmet que já converte.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S2 · GOURMET HERO</span>
+          <span class="story-duration">0:09</span>
+          <video src="assets/stories/terca/ter-story2-efeso-gourmet-hero.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/terca/ter-story2-efeso-gourmet-hero.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Éfeso — Hero Premium</h3>
+          <p class="story-why"><strong>Por quê?</strong> Mostra variedade premium além do Djem. Convida o cliente que já conhece a explorar mais sabores.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag prova-social">S3 · PROVA SOCIAL</span>
+          <span class="story-duration">0:09</span>
+          <video src="assets/stories/terca/ter-story3-prova-social-efeso-cristiane.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/terca/ter-story3-prova-social-efeso-cristiane.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Cristiane (Google) — Éfeso</h3>
+          <p class="story-why"><strong>Por quê?</strong> Reforça o S2 com depoimento real do Google. Quem provou, virou fã.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUARTA -->
+  <section class="day-section" id="quarta">
+    <div class="day-header">
+      <span class="day-emoji">🟢</span>
+      <h2 class="day-title">QUARTA</h2>
+      <span class="day-count">2 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · GOURMET</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/quarta/qua-story1-x-arena.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/quarta/qua-story1-x-arena.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">X-Arena</h3>
+          <p class="story-why"><strong>Por quê?</strong> Meio da semana = clássico que sempre funciona. X-Arena é a porta de entrada da casa.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S2 · ACOMPANHAMENTO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/quarta/qua-story2-camarao-crock.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/quarta/qua-story2-camarao-crock.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Camarão Crock</h3>
+          <p class="story-why"><strong>Por quê?</strong> Acompanhamento premium aumenta ticket. Combina com a vibe "dividir com a família".</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUINTA -->
+  <section class="day-section" id="quinta">
+    <div class="day-header">
+      <span class="day-emoji">🟠</span>
+      <h2 class="day-title">QUINTA</h2>
+      <span class="day-count">3 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · ACOMPANHAMENTO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/quinta/qui-story1-aipim-bites.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/quinta/qui-story1-aipim-bites.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Aipim Bites</h3>
+          <p class="story-why"><strong>Por quê?</strong> Acompanhamento diferenciado. Cria curiosidade + posiciona Arena como criativa.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S2 · ACOMPANHAMENTO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/quinta/qui-story2-porkixinha.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/quinta/qui-story2-porkixinha.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Porkixinha</h3>
+          <p class="story-why"><strong>Por quê?</strong> Porção pra dividir = momento de mesa. Reforça o "vem em grupo".</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S3 · FAMÍLIA</span>
+          <span class="story-duration">0:09</span>
+          <video src="assets/stories/quinta/qui-story3-experiencia-familiar-areninha.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/quinta/qui-story3-experiencia-familiar-areninha.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Experiência Familiar · Areninha</h3>
+          <p class="story-why"><strong>Por quê?</strong> Diferencial Arena: espaço kids. Atrai famílias justamente antes do fim de semana.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEXTA -->
+  <section class="day-section" id="sexta">
+    <div class="day-header">
+      <span class="day-emoji">💛</span>
+      <h2 class="day-title">SEXTA</h2>
+      <span class="day-count">2 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · DOCE/HERO</span>
+          <span class="story-duration">0:09</span>
+          <video src="assets/stories/sexta/sex-story1-sonho-aplaudido.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/sexta/sex-story1-sonho-aplaudido.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Sonho Aplaudido</h3>
+          <p class="story-why"><strong>Por quê?</strong> Sextou = liberar o desejo. Sonho (Nutella + brownie) é o gourmet doce que vira viral. Word-by-word amplia leitura.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag prova-social">S2 · PROVA SOCIAL</span>
+          <span class="story-duration">0:11</span>
+          <video src="assets/stories/sexta/sex-story2-prova-social-djem-e-arles-vanessa.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/sexta/sex-story2-prova-social-djem-e-arles-vanessa.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Vanessa (WhatsApp) — Djem + Arles</h3>
+          <p class="story-why"><strong>Por quê?</strong> Depoimento de Indaial (cliente real, fora de Blumenau). Mostra alcance e fideliza casais.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SÁBADO -->
+  <section class="day-section" id="sabado">
+    <div class="day-header">
+      <span class="day-emoji">🏆</span>
+      <h2 class="day-title">SÁBADO</h2>
+      <span class="day-count">2 Stories</span>
+    </div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S1 · COMBO</span>
+          <span class="story-duration">0:10</span>
+          <video src="assets/stories/sabado/sab-story1-nimes-combo.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/sabado/sab-story1-nimes-combo.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Combo Nimes</h3>
+          <p class="story-why"><strong>Por quê?</strong> Sábado = combo completo (hambúrguer + batata + coca). Mostra o pedido cheio = maior ticket.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-video">
+          <span class="story-tag">S2 · DUETO HERO</span>
+          <span class="story-duration">0:28</span>
+          <video src="assets/stories/sabado/sab-story2-dueto-capua-e-verona.webm" muted loop autoplay playsinline preload="auto" poster="assets/thumbs/sabado/sab-story2-dueto-capua-e-verona.jpg"></video>
+        </div>
+        <div class="story-meta">
+          <h3 class="story-title">Dueto · Capua + Verona</h3>
+          <p class="story-why"><strong>Por quê?</strong> Fechamento épico: 2 gourmets em 1 story (28s). Mostra diversidade + posicionamento premium. <em>"Escolhe o seu."</em></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ MOSAIC ============ -->
+<section class="mosaic-section" id="mosaic">
+  <h2 class="mosaic-title">A SEMANA EM 1 OLHADA</h2>
+  <p class="mosaic-subtitle">Todos os 15 stories rolando juntos. Mostra a consistência visual e o ritmo da semana inteira.</p>
+  <p class="mosaic-note">▶ Autoplay · 🔇 Sem som · ♾ Loop infinito</p>
+  <div class="mosaic-grid">
+    <div class="mosaic-cell"><video src="assets/stories/segunda/seg-story1-brasa.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Seg · Brasa</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/segunda/seg-story2-montado-na-hora.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Seg · Montado</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/segunda/seg-story3-prova-social-brasa-cleiton.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Seg · Cleiton</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/terca/ter-story1-djem.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Ter · Djem</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/terca/ter-story2-efeso-gourmet-hero.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Ter · Éfeso</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/terca/ter-story3-prova-social-efeso-cristiane.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Ter · Cristiane</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/quarta/qua-story1-x-arena.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Qua · X-Arena</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/quarta/qua-story2-camarao-crock.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Qua · Camarão</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/quinta/qui-story1-aipim-bites.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Qui · Aipim</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/quinta/qui-story2-porkixinha.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Qui · Porkixinha</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/quinta/qui-story3-experiencia-familiar-areninha.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Qui · Areninha</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/sexta/sex-story1-sonho-aplaudido.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Sex · Sonho</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/sexta/sex-story2-prova-social-djem-e-arles-vanessa.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Sex · Vanessa</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/sabado/sab-story1-nimes-combo.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Sáb · Nimes Combo</div></div>
+    <div class="mosaic-cell"><video src="assets/stories/sabado/sab-story2-dueto-capua-e-verona.webm" muted loop autoplay playsinline></video><div class="mosaic-label">Sáb · Dueto</div></div>
+  </div>
+</section>
+
+<!-- ============ APPROVAL ============ -->
+<section class="approval">
+  <h3>O QUE VOCÊ ACHA?</h3>
+  <p>Tá tudo no padrão Arena: brasa, premium, prova social e família. Aprova pra eu já agendar a publicação dessa semana.</p>
+  <div class="approval-btns">
+    <a href="https://wa.me/5547000000000?text=Aprovo%20o%20cronograma%20de%20stories%20Arena%20Gourmet!%20Pode%20publicar%20essa%20semana%2008-13%2F06." class="btn btn-approve" target="_blank">✅ Aprovar Tudo</a>
+    <a href="https://wa.me/5547000000000?text=Sobre%20o%20cronograma%20Arena%20Gourmet%2C%20preciso%20de%20um%20ajuste%3A" class="btn btn-adjust" target="_blank">💬 Pedir Ajuste</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <span class="brand">Hambúrguer feito na brasa.<br>O fogo faz a diferença.</span>
+  Produzido por <strong>Fenice Lab</strong> · 2026 · <a href="mailto:contato@fenicelab.com.br">contato@fenicelab.com.br</a>
+</footer>
+
+<!-- Hint flutuante -->
+<div class="hint" id="hint">▶ Clique nos vídeos pra dar play</div>
+
+<script>
+  // Day nav scroll
+  document.querySelectorAll('.day-nav button[data-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        document.querySelectorAll('.day-nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // Click video to play/pause
+  document.querySelectorAll('.story-video video').forEach(v => {
+    v.addEventListener('click', () => {
+      if (v.paused) {
+        document.querySelectorAll('.story-video video').forEach(other => {
+          if (other !== v) other.pause();
+        });
+        v.play();
+      } else {
+        v.pause();
+      }
+    });
+  });
+
+  // Esconder hint após 5s
+  setTimeout(() => {
+    const h = document.getElementById('hint');
+    if (h) h.style.display = 'none';
+  }, 6000);
+
+  // Mosaic: pausar vídeos fora da tela (performance)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting) v.play().catch(()=>{});
+      else v.pause();
+    });
+  }, {threshold:0.25});
+
+  document.querySelectorAll('.mosaic-cell video').forEach(v => observer.observe(v));
+
+  // Update active day nav on scroll
+  const dayObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.day-nav button[data-target]').forEach(b => {
+          b.classList.toggle('active', b.dataset.target === id);
+        });
+      }
+    });
+  }, {rootMargin:'-30% 0px -60% 0px'});
+
+  document.querySelectorAll('.day-section').forEach(s => dayObserver.observe(s));
+</script>
+
+</body>
+</html>
